@@ -1,0 +1,287 @@
+@import url("https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&family=Montserrat:wght@300;400;600&display=swap");
+
+:root {
+  --primary-color: #d4af37;
+  --primary-hover: #b8962d;
+  --bg-color: #fdfaf6;
+  --letter-bg: #ffffff;
+  --text-color: #4a4a4a;
+  --text-muted: #888;
+  --border-color: #e8e0d4;
+  --shadow-soft: 0 10px 40px rgba(212, 175, 55, 0.08);
+  --shadow-hover: 0 6px 20px rgba(212, 175, 55, 0.35);
+  --radius-card: 18px;
+  --radius-input: 10px;
+  --radius-btn: 50px;
+}
+
+/* ── Form Page ─────────────────────────────────────── */
+
+.form-page {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 40px 20px;
+  background-color:  var(--cream);
+  background-image: radial-gradient(
+      circle at 15% 20%,
+      rgba(212, 175, 55, 0.06) 0%,
+      transparent 50%
+    ),
+    radial-gradient(
+      circle at 85% 80%,
+      rgba(212, 175, 55, 0.05) 0%,
+      transparent 50%
+    );
+  font-family: "Montserrat", sans-serif;
+}
+
+/* ── Card ───────────────────────────────────────────── */
+
+.form-card {
+  background: var(--letter-bg);
+  padding: 48px 44px;
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-soft);
+  width: 100%;
+  max-width: 480px;
+  border: 1px solid var(--border-color);
+  animation: cardEnter 0.55s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes cardEnter {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.form-card__header {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+
+.form-card__ornament {
+  color: var(--primary-color);
+  font-size: 0.85rem;
+  opacity: 0.7;
+}
+
+.form-card h1 {
+  font-family: "Dancing Script", cursive;
+  color: var(--primary-color);
+  text-align: center;
+  font-size: 2.6rem;
+  line-height: 1.1;
+  margin: 0;
+}
+
+.form-card > p {
+  text-align: center;
+  margin-bottom: 32px;
+  font-size: 0.875rem;
+  color: var(--text-muted);
+  line-height: 1.6;
+}
+
+/* ── Form Groups ────────────────────────────────────── */
+
+.form-group {
+  margin-bottom: 22px;
+}
+
+.form-group label {
+  display: block;
+  margin-bottom: 8px;
+  font-weight: 600;
+  font-size: 0.78rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-color);
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+  width: 100%;
+  padding: 13px 16px;
+  border: 1.5px solid var(--border-color);
+  border-radius: var(--radius-input);
+  font-family: "Montserrat", sans-serif;
+  font-size: 0.9rem;
+  color: var(--text-color);
+  background: #fdfaf6;
+  transition: border-color 0.25s ease, box-shadow 0.25s ease,
+    background 0.25s ease;
+  appearance: none;
+  -webkit-appearance: none;
+}
+
+.form-group select {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23d4af37' stroke-width='1.8' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 14px center;
+  padding-right: 40px;
+  cursor: pointer;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+  outline: none;
+  border-color: var(--primary-color);
+  background: #fff;
+  box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.12);
+}
+
+.form-group input::placeholder {
+  color: #bbb;
+  font-style: italic;
+}
+
+/* number arrows subtle */
+.form-group input[type="number"]::-webkit-inner-spin-button {
+  opacity: 0.4;
+}
+
+/* ── Submit Button ──────────────────────────────────── */
+
+.submit-btn {
+  width: 100%;
+  padding: 15px;
+  background-color: var(--primary-color);
+  color: white;
+  border: none;
+  border-radius: var(--radius-btn);
+  font-family: "Montserrat", sans-serif;
+  font-weight: 700;
+  font-size: 0.9rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+  margin-top: 10px;
+  transition: background-color 0.25s ease, transform 0.2s ease,
+    box-shadow 0.25s ease;
+  box-shadow: 0 4px 15px rgba(212, 175, 55, 0.25);
+}
+
+.submit-btn:hover {
+  background-color: var(--primary-hover);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-hover);
+}
+
+.submit-btn:active {
+  transform: translateY(0);
+}
+
+/* ── Thanks Page ────────────────────────────────────── */
+
+.thanks-page {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 40px 20px;
+  background-color: var(--bg-color);
+  background-image: radial-gradient(
+    circle at 50% 40%,
+    rgba(212, 175, 55, 0.07) 0%,
+    transparent 60%
+  );
+  font-family: "Montserrat", sans-serif;
+}
+
+.thanks-card {
+  background: var(--letter-bg);
+  padding: 64px 48px;
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-soft);
+  width: 100%;
+  max-width: 460px;
+  border: 1px solid var(--border-color);
+  animation: cardEnter 0.55s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.thanks-card h1 {
+  font-family: "Dancing Script", cursive;
+  color: var(--primary-color);
+  font-size: 3.5rem;
+  margin-bottom: 16px;
+}
+
+.thanks-card p {
+  font-size: 1rem;
+  margin-bottom: 40px;
+  line-height: 1.7;
+  color: #666;
+}
+
+.heart-icon {
+  font-size: 3rem;
+  color: #e74c3c;
+  margin-bottom: 20px;
+  display: block;
+  animation: heartbeat 1.5s ease-in-out infinite;
+}
+
+@keyframes heartbeat {
+  0%   { transform: scale(1); }
+  15%  { transform: scale(1.22); }
+  30%  { transform: scale(1); }
+  45%  { transform: scale(1.12); }
+  60%  { transform: scale(1); }
+}
+
+/* ── Back Button ────────────────────────────────────── */
+
+.back-btn {
+  display: inline-block;
+  padding: 15px 44px;
+  background-color: var(--primary-color);
+  color: white;
+  text-decoration: none;
+  border: none;
+  border-radius: var(--radius-btn);
+  font-family: "Montserrat", sans-serif;
+  font-weight: 700;
+  font-size: 0.9rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background-color 0.25s ease, transform 0.2s ease,
+    box-shadow 0.25s ease;
+  box-shadow: 0 4px 15px rgba(212, 175, 55, 0.25);
+}
+
+.back-btn:hover {
+  background-color: var(--primary-hover);
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-hover);
+}
+
+/* ── Responsive ─────────────────────────────────────── */
+
+@media (max-width: 520px) {
+  .form-card,
+  .thanks-card {
+    padding: 36px 24px;
+  }
+
+  .form-card h1 {
+    font-size: 2rem;
+  }
+
+  .thanks-card h1 {
+    font-size: 2.6rem;
+  }
+}

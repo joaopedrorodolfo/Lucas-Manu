@@ -1,0 +1,282 @@
+/*
+=====================================================================
+  FONTES EXTERNAS (Google Fonts)
+=====================================================================
+*/
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;600&family=Rajdhani:wght@300;400&display=swap' );
+
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+html { scroll-behavior: auto; }
+
+body {
+  background: var(--cream);
+  color: var(--ink);
+  overflow-x: hidden;
+  margin: 0;
+}
+
+.scene {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden; /* clipa fotos laterais entrando das bordas */
+  z-index: 100;
+}
+
+.photo-wrap {
+  position: absolute;
+  inset: 0;
+  will-change: transform, border-radius, opacity;
+  transform-origin: center center;
+  overflow: hidden;
+  border-radius: 0px;
+  transition: none;
+}
+
+.photo-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  filter: brightness(0.82);
+}
+
+.hero-text {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  padding-bottom: 10vh;
+  z-index: 2;
+  pointer-events: none;
+  will-change: opacity;
+}
+
+.hero-text h1 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(3rem, 9vw, 8rem);
+  font-weight: 500;
+  color: #fff;
+  letter-spacing: 0.18em;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.hero-text span {
+  display: block;
+  font-family: 'Rajdhani', sans-serif;
+  font-size: clamp(0.7rem, 1.5vw, 1rem);
+  letter-spacing: 0.6em;
+  color: rgba(255,255,255,0.65);
+  margin-top: 1.2rem;
+  text-transform: uppercase;
+}
+
+.scroll-hint {
+  position: absolute;
+  bottom: 3vh;
+  left: 50%;
+  transform: translateX(-50%);
+  color: rgba(255,255,255,0.65);
+  font-size: 0.8rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  will-change: opacity;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.scroll-hint::after {
+  content: '';
+  display: block;
+  width: 1px;
+  height: 30px;
+  background: rgba(255,255,255,0.65);
+  margin: 8px auto 0;
+  animation: fadeHint 2s infinite;
+}
+
+@keyframes fadeHint {
+  0%   { opacity: 0; transform: scaleY(0); transform-origin: top; }
+  50%  { opacity: 1; transform: scaleY(1); transform-origin: top; }
+  51%  { transform-origin: bottom; }
+  100% { opacity: 0; transform: scaleY(0); transform-origin: bottom; }
+}
+
+.caption {
+  color: var(--ink);
+  font-family: 'Atma', cursive;
+  font-size: clamp(1.5rem, 3vw, 2.5rem);
+  font-weight: 400;
+  letter-spacing: 0.1em;
+  text-align: center;
+  opacity: 0;
+  will-change: opacity;
+  pointer-events: none;
+  z-index: 200;
+  transition: opacity 0.4s ease;
+}
+.nomecasal {
+  color: var(--ink);
+  font-family: 'Atma', cursive;
+  font-size: clamp(1.5rem, 3vw, 2.5rem);
+  font-weight: 400;
+  letter-spacing: 0.1em;
+  text-align: center;
+  will-change: opacity;
+  pointer-events: none;
+  z-index: 200;
+  transition: opacity 0.8s ease;
+  margin-top: -130px;
+  margin-bottom: 20px;
+  opacity: 0;
+  transform: translateY(30px);
+  animation: subirSuave 1s ease-out forwards;
+  animation-delay: 0.9s;
+}
+
+@keyframes subirSuave {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.spacer {
+  height: 300vh;
+  background-color: transparent;
+  position: relative;
+  z-index: 1;
+}
+
+.content {
+  padding: 8vh 0;
+  background-color: var(--cream);
+  position: relative;
+  z-index: 5;
+}
+
+.frasehero {
+  max-width: 800px;
+  font-family: 'Cinzel Decorative', serif;
+  margin: 0 auto;
+  padding: 0 20px;
+  font-size: 1.5rem;
+  line-height: 1.8;
+  text-align: center;
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+}
+
+.frasehero  {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 20px;
+  max-width: 1200px;
+  margin: 50px auto;
+  padding: 0 20px;
+}
+
+.card {
+  background-color: #fff;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 4px 14px rgba(0,0,0,0.18), 0 1px 3px rgba(0,0,0,0.10);
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.6s ease-out, transform 0.6s ease-out, box-shadow 0.4s ease;
+  cursor: pointer;
+  padding: 12px 12px 48px 12px;
+  display: flex;
+  flex-direction: column; 
+  align-items: center;
+}
+
+.card.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.card img {
+  width: 100%;
+  height: 250px;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94), filter 0.5s ease;
+}
+
+.card:hover {
+  box-shadow: 0 10px 28px rgba(0,0,0,0.22), 0 3px 8px rgba(0,0,0,0.12);
+  transform: translateY(-4px) rotate(0.5deg);
+}
+
+.grid .card:nth-child(1) { transition-delay: 0s; }
+.grid .card:nth-child(2) { transition-delay: 0.1s; }
+.grid .card:nth-child(3) { transition-delay: 0.2s; }
+.grid .card:nth-child(1) { transform: rotate(-1.5deg) translateY(20px); }
+.grid .card:nth-child(2) { transform: rotate(0.5deg)  translateY(20px); }
+.grid .card:nth-child(3) { transform: rotate(1.8deg)  translateY(20px); }
+
+.grid .card:nth-child(1).visible { transform: rotate(-1.5deg) translateY(0); }
+.grid .card:nth-child(2).visible { transform: rotate(0.5deg)  translateY(0); }
+.grid .card:nth-child(3).visible { transform: rotate(1.8deg)  translateY(0); }
+
+.grid .card:nth-child(1):hover { transform: rotate(-0.5deg) translateY(-4px); }
+.grid .card:nth-child(2):hover { transform: rotate(0deg)    translateY(-4px); }
+.grid .card:nth-child(3):hover { transform: rotate(0.8deg)  translateY(-4px); }
+
+/* =====================================================================
+   FOTOS LATERAIS DA ANIMAÇÃO GSAP
+   Apenas posição absolute + tamanhos finais + opacity: 0 inicial.
+   O GSAP controla todo o movimento via x/y/opacity.
+   Nada do CSS existente foi alterado.
+   ===================================================================== */
+
+.photo {
+  position: absolute;
+  overflow: hidden;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.15);
+  border-radius: 12px;
+  z-index: 1; /* fica atrás da foto principal durante o zoom-out */
+}
+
+.photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* Tamanhos das fotos laterais controlados pelo GSAP (responsivo) */
+.photo-top-left,
+.photo-bottom-left,
+.photo-top-right,
+.photo-bottom-right { opacity: 0; }
+
+/* Media Queries */
+@media (max-width: 768px) {
+  .hero-text h1 {
+    font-size: clamp(2.5rem, 8vw, 6rem);
+  }
+
+  .hero-text span {
+    font-size: clamp(0.6rem, 1.2vw, 0.9rem);
+  }
+
+  .content-inner {
+    font-size: 1rem;
+  }
+}

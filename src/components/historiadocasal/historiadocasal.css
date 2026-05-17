@@ -1,0 +1,162 @@
+/* Removida a definição de .spacer para evitar conflito com hero.css */
+
+.scroll-section {
+    position: relative;
+    width: 100%;
+    background-color: var(--cream);
+    /* z-index ajustado para garantir que o conteúdo do Hero apareça acima */
+    z-index: 50; /* Um valor menor que o Hero.scene (100) */
+}
+
+.container {
+    display: flex;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* Lado Esquerdo - Imagens Fixas */
+.left-side {
+    width: 50%;
+    height: 100vh;
+    position: sticky;
+    top: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+.image-wrapper {
+    position: relative;
+    width: 80%;
+    height: 70%;
+    border-radius: 24px;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+    overflow: hidden;
+    background-color: var(--cream);;
+}
+
+.scroll-image {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0;
+    transform: translateY(50px);
+    transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.scroll-image.active {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Lado Direito - Conteúdo que Rola */
+.right-side {
+    width: 50%;
+    padding-bottom: 50vh; /* Espaço extra para o último item */
+}
+
+.content-block {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 100px 40px;
+    opacity: 0.3;
+    transform: translateY(30px);
+    transition: all 0.6s ease;
+}
+
+.content-block.active {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.right-side .category {
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: #666;
+    margin-bottom: 10px;
+    display: block;
+    font-family: 'Cinzel Decorative', serif;
+}
+
+.right-side h2 {
+    font-size: 2rem;
+    font-weight: 300;
+    margin-bottom: 20px;
+   
+    color: #111;
+    font-family: 'atma', serif;
+}
+
+.right-side p {
+    font-size: 1.1rem;
+    line-height: 1.6;
+    color: #000000dc;
+    margin-bottom: 30px;
+    font-family: 'Elms Sans', sans-serif;
+}
+    
+
+
+ul {
+    list-style: none;
+}
+
+ul li {
+    font-size: 1rem;
+    color: #777;
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+}
+
+ul li::before {
+    content: "•";
+    color: #ccc;
+    margin-right: 10px;
+    font-size: 1.5rem;
+}
+
+/* Responsividade */
+@media (max-width: 992px) {
+    .container {
+        flex-direction: column;
+    }
+
+    .left-side {
+        width: 100%;
+        height: 50vh;
+        position: sticky;
+        top: 0;
+        z-index: 10; /* Mantido para telas menores, mas o Hero.scene tem z-index maior */
+        background-color: var(--cream);
+    }
+
+    .image-wrapper {
+        width: 90%;
+        height: 80%;
+    }
+
+    .right-side {
+        width: 100%;
+        padding-bottom: 0;
+    }
+
+    .content-block {
+        min-height: 80vh;
+        padding: 60px 20px;
+    }
+
+    h2 {
+        font-size: 2.2rem;
+    }
+}
+
+
