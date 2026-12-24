@@ -58,7 +58,7 @@ function Historiadocasal() {
           <div className="right-side">
             <div className="content-block" data-index="0" ref={el => contentBlockRefs.current[0] = el}>
               <span className="category"></span>
-              <h2>O INÍCIO DE TUDO</h2>
+              <h2>TESTE PARA VER SE VAI</h2>
               <p>Em meio aos caminhos inesperados da vida, duas histórias completamente diferentes se cruzaram no momento certo. O que parecia ser apenas um encontro comum logo se transformou em conversas longas, risadas sinceras e uma conexão impossível de ignorar. Entre pequenos detalhes e grandes sentimentos, nasceu algo especial que mudaria suas vidas para sempre.</p>
             </div>
             <div className="content-block" data-index="1" ref={el => contentBlockRefs.current[1] = el}>
